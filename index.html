@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MB Protowork's - Riparazione Moto</title>
+    <meta name="description" content="MB Protowork's - Specialisti in riparazione moto. Prenota online. Località Olmo, 117 - 50066 Reggello (FI) - Tel: 055 1985 3193">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-black: #0a0a0a;
+            --secondary-black: #1a1a1a;
+            --accent-green: #00ff41;
+            --bright-green: #39ff14;
+            --pure-white: #ffffff;
+            --light-gray: #f5f5f5;
+            --dark-gray: #333333;
+            --font-primary: 'Orbitron', monospace;
+            --font-secondary: 'Roboto', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-secondary);
+            background: linear-gradient(135deg, var(--primary-black) 0%, var(--secondary-black) 100%);
+            color: var(--pure-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Main Header */
+        .main-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            padding: 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(0, 255, 65, 0.05) 0%, transparent 50%);
+            border-radius: 20px;
+            border: 2px solid rgba(0, 255, 65, 0.2);
+        }
+
+        .main-logo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid var(--accent-green);
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.5);
+            animation: pulse-glow 3s ease-in-out infinite;
+            background: var(--primary-black);
+            padding: 15px;
+            display: block;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(0, 255, 65, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(0, 255, 65, 0.6); }
+        }
+
+        .main-title {
+            font-family: var(--font-primary);
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--accent-green);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(0, 255, 65, 0.5);
+        }
+
+        .main-subtitle {
+            font-size: 1.3rem;
+            color: var(--pure-white);
+            margin-bottom: 1rem;
+            font-weight: 300;
+        }
+
+        .main-description {
+            font-size: 1rem;
+            color: var(--light-gray);
+            line-height: 1.4;
+        }
+
+        /* Appointment Form */
+        .appointment-section {
+            background: rgba(26, 26, 26, 0.9);
+            border-radius: 20px;
+            border: 2px solid var(--accent-green);
+            box-shadow: 0 10px 30px rgba(0, 255, 65, 0.3);
+            margin: 2rem 0;
+            overflow: hidden;
+        }
+
+        .form-header {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(45deg, var(--secondary-black), var(--primary-black));
+            border-bottom: 2px solid var(--accent-green);
+        }
+
+        .form-header h2 {
+            font-family: var(--font-primary);
+            color: var(--accent-green);
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .appointment-form {
+            padding: 2rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            color: var(--accent-green);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--dark-gray);
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: var(--pure-white);
+            font-size: 16px;
+            transition: all 0.3s ease;
+            min-height: 44px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-green);
+            box-shadow: 0 0 0 3px rgba(0, 255, 65, 0.2);
+        }
+
+        .btn {
+            background: linear-gradient(45deg, var(--accent-green), var(--bright-green));
+            color: var(--primary-black);
+            padding: 15px 25px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin: 10px 0;
+            min-height: 48px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 65, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--pure-white);
+            border: 2px solid var(--accent-green);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent-green);
+            color: var(--primary-black);
+        }
+
+        /* Contact Info */
+        .contact-info {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            border-left: 4px solid var(--accent-green);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1rem 0;
+            padding: 1rem;
+            background: rgba(26, 26, 26, 0.8);
+            border-radius: 10px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, var(--accent-green), var(--bright-green));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--primary-black);
+        }
+
+        .contact-link {
+            color: var(--accent-green);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .contact-link:hover {
+            color: var(--bright-green);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .main-header {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1.5rem;
+            }
+
+            .main-logo {
+                width: 120px;
+                height: 120px;
+            }
+
+            .main-title {
+                font-size: 2.2rem;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+
+            .appointment-form {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 0.5rem;
+            }
+
+            .main-title {
+                font-size: 1.8rem;
+                letter-spacing: 1px;
+            }
+
+            .main-logo {
+                width: 100px;
+                height: 100px;
+                padding: 8px;
+            }
+
+            .appointment-form {
+                padding: 1rem;
+            }
+        }
+
+        /* iOS/Android Optimizations */
+        input, select, textarea {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+
+        * {
+            -webkit-tap-highlight-color: rgba(0, 255, 65, 0.2);
+            touch-action: manipulation;
+        }
+
+        body {
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Content -->
+    <section class="appointment">
+        <div class="container">
+            <!-- Header with Logo -->
+            <div class="main-header">
+                <div class="header-logo">
+                    <div class="main-logo" style="background: url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"45\" fill=\"%23000\" stroke=\"%2300ff41\" stroke-width=\"4\"/><text x=\"50\" y=\"35\" text-anchor=\"middle\" fill=\"%2300ff41\" font-family=\"Orbitron\" font-size=\"12\" font-weight=\"900\">MB</text><text x=\"50\" y=\"75\" text-anchor=\"middle\" fill=\"%23fff\" font-family=\"Orbitron\" font-size=\"6\" font-weight=\"700\">PROTOWORK\\'S</text><circle cx=\"50\" cy=\"50\" r=\"8\" fill=\"%23fff\"/><rect x=\"45\" y=\"48\" width=\"10\" height=\"4\" fill=\"%2300ff41\"/></svg>') center/contain no-repeat; border: 4px solid var(--accent-green); box-shadow: 0 0 30px rgba(0, 255, 65, 0.5);"></div>
+                </div>
+                <div class="header-content">
+                    <h1 class="main-title">MB Protowork's</h1>
+                    <p class="main-subtitle">Specialisti in Riparazione Moto</p>
+                    <p class="main-description">Diagnosi, Manutenzione e Assistenza Completa</p>
+                </div>
+            </div>
+            
+            <!-- Appointment Form -->
+            <div class="appointment-section">
+                <div class="form-header">
+                    <h2>Prenota il Tuo Appuntamento</h2>
+                    <p>Compila il form o chiamaci direttamente</p>
+                </div>
+                
+                <form class="appointment-form" id="appointmentForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="customerName">Nome e Cognome *</label>
+                            <input type="text" id="customerName" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="customerPhone">Telefono *</label>
+                            <input type="tel" id="customerPhone" name="phone" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="customerEmail">Email</label>
+                            <input type="email" id="customerEmail" name="email">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="bikeModel">Modello Moto</label>
+                            <input type="text" id="bikeModel" name="bike" placeholder="es. Yamaha MT-07">
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label for="serviceType">Tipo di Servizio</label>
+                            <select id="serviceType" name="service" required>
+                                <option value="">Seleziona un servizio</option>
+                                <option value="diagnosi">Diagnosi e Controllo</option>
+                                <option value="manutenzione">Manutenzione Ordinaria</option>
+                                <option value="riparazione">Riparazione</option>
+                                <option value="emergenza">Assistenza d'Emergenza</option>
+                                <option value="preventivo">Richiesta Preventivo</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="preferredDate">Data Preferita</label>
+                            <input type="date" id="preferredDate" name="date">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="preferredTime">Orario Preferito</label>
+                            <select id="preferredTime" name="time">
+                                <option value="">Seleziona orario</option>
+                                <option value="08:00">08:00</option>
+                                <option value="09:00">09:00</option>
+                                <option value="10:00">10:00</option>
+                                <option value="11:00">11:00</option>
+                                <option value="14:00">14:00</option>
+                                <option value="15:00">15:00</option>
+                                <option value="16:00">16:00</option>
+                                <option value="17:00">17:00</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label for="message">Note Aggiuntive</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Descrivi il problema o specifica le tue esigenze..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn">
+                        <i class="fas fa-calendar-plus"></i> Invia Richiesta
+                    </button>
+                    
+                    <a href="tel:+3905519853193" class="btn btn-secondary">
+                        <i class="fas fa-phone"></i> Chiama Ora: 055 1985 3193
+                    </a>
+                </form>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="contact-info">
+                <h3 style="color: var(--accent-green); font-family: var(--font-primary); margin-bottom: 1rem;">I Nostri Contatti</h3>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div>
+                        <strong>Telefono Officina</strong><br>
+                        <a href="tel:+3905519853193" class="contact-link">055 1985 3193</a>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div>
+                        <strong>La Nostra Sede</strong><br>
+                        Località Olmo, 117<br>
+                        50066 Reggello (FI)<br>
+                        <a href="https://maps.app.goo.gl/9YXqmp8Xa3AqC4ub9" target="_blank" class="contact-link">
+                            Visualizza su Google Maps <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div>
+                        <strong>Orari di Apertura</strong><br>
+                        Lunedì - Venerdì: 8:00-18:00<br>
+                        Sabato: 8:00-12:00<br>
+                        Domenica: Chiuso
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set minimum date to today
+            const dateInput = document.getElementById('preferredDate');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.min = today;
+            }
+            
+            // Form submission
+            document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const formData = {
+                    name: document.getElementById('customerName').value,
+                    phone: document.getElementById('customerPhone').value,
+                    email: document.getElementById('customerEmail').value,
+                    bike: document.getElementById('bikeModel').value,
+                    service: document.getElementById('serviceType').value,
+                    date: document.getElementById('preferredDate').value,
+                    time: document.getElementById('preferredTime').value,
+                    message: document.getElementById('message').value
+                };
+                
+                // Validate required fields
+                if (!formData.name || !formData.phone || !formData.service) {
+                    alert('⚠️ Compila i campi obbligatori: Nome, Telefono e Tipo di Servizio');
+                    return;
+                }
+                
+                // Create WhatsApp message
+                const message = createWhatsAppMessage(formData);
+                
+                // Show success and redirect to WhatsApp
+                alert('✅ Richiesta inviata! Ti stiamo reindirizzando su WhatsApp...');
+                window.open(message, '_blank');
+                
+                // Reset form
+                this.reset();
+            });
+        });
+
+        function createWhatsAppMessage(data) {
+            const serviceNames = {
+                'diagnosi': '🔍 Diagnosi e Controllo',
+                'manutenzione': '🔧 Manutenzione Ordinaria',
+                'riparazione': '⚙️ Riparazione',
+                'emergenza': '🚨 Assistenza d\'Emergenza',
+                'preventivo': '💰 Richiesta Preventivo'
+            };
+
+            const message = `🏍️ *RICHIESTA APPUNTAMENTO MB PROTOWORK'S*
+
+📋 *Dati Cliente:*
+👤 Nome: ${data.name}
+📞 Telefono: ${data.phone}
+${data.email ? `📧 Email: ${data.email}` : ''}
+
+🏍️ *Dettagli Moto:*
+${data.bike ? `Modello: ${data.bike}` : 'Modello non specificato'}
+
+🔧 *Servizio Richiesto:*
+${serviceNames[data.service] || data.service}
+
+📅 *Preferenze:*
+${data.date ? `Data preferita: ${formatDate(data.date)}` : 'Data flessibile'}
+${data.time ? `Orario preferito: ${data.time}` : 'Orario flessibile'}
+
+${data.message ? `💬 *Note:*\n${data.message}` : ''}
+
+Grazie per aver scelto MB Protowork's! 🚀`;
+
+            const phoneNumber = '3905519853193';
+            return `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('it-IT', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        }
+    </script>
+</body>
+</html>
