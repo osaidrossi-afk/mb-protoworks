@@ -67,8 +67,32 @@
             box-shadow: 0 0 30px rgba(0, 255, 65, 0.5);
             animation: pulse-glow 3s ease-in-out infinite;
             background: var(--primary-black);
-            padding: 15px;
-            display: block;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            font-family: var(--font-primary);
+            font-weight: 900;
+            text-align: center;
+        }
+
+        .logo-text-top {
+            font-size: 2rem;
+            color: var(--accent-green);
+            letter-spacing: 3px;
+        }
+
+        .logo-text-bottom {
+            font-size: 0.8rem;
+            color: var(--pure-white);
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--pure-white);
+            margin: 8px 0;
         }
 
         @keyframes pulse-glow {
@@ -186,6 +210,9 @@
             width: 100%;
             margin: 10px 0;
             min-height: 48px;
+            text-decoration: none;
+            display: block;
+            text-align: center;
         }
 
         .btn:hover {
@@ -259,6 +286,18 @@
                 height: 120px;
             }
 
+            .logo-text-top {
+                font-size: 1.5rem;
+            }
+
+            .logo-text-bottom {
+                font-size: 0.7rem;
+            }
+
+            .logo-icon {
+                font-size: 1.5rem;
+            }
+
             .main-title {
                 font-size: 2.2rem;
             }
@@ -290,7 +329,10 @@
             .main-logo {
                 width: 100px;
                 height: 100px;
-                padding: 8px;
+            }
+
+            .logo-text-top {
+                font-size: 1.2rem;
             }
 
             .appointment-form {
@@ -317,13 +359,18 @@
     </style>
 </head>
 <body>
-    <!-- Main Content -->
     <section class="appointment">
         <div class="container">
             <!-- Header with Logo -->
             <div class="main-header">
                 <div class="header-logo">
-                    <div class="main-logo" style="background: url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"45\" fill=\"%23000\" stroke=\"%2300ff41\" stroke-width=\"4\"/><text x=\"50\" y=\"35\" text-anchor=\"middle\" fill=\"%2300ff41\" font-family=\"Orbitron\" font-size=\"12\" font-weight=\"900\">MB</text><text x=\"50\" y=\"75\" text-anchor=\"middle\" fill=\"%23fff\" font-family=\"Orbitron\" font-size=\"6\" font-weight=\"700\">PROTOWORK\\'S</text><circle cx=\"50\" cy=\"50\" r=\"8\" fill=\"%23fff\"/><rect x=\"45\" y=\"48\" width=\"10\" height=\"4\" fill=\"%2300ff41\"/></svg>') center/contain no-repeat; border: 4px solid var(--accent-green); box-shadow: 0 0 30px rgba(0, 255, 65, 0.5);"></div>
+                    <div class="main-logo">
+                        <div class="logo-text-top">MB</div>
+                        <div class="logo-icon">
+                            <i class="fas fa-wrench"></i>
+                        </div>
+                        <div class="logo-text-bottom">PROTOWORK'S</div>
+                    </div>
                 </div>
                 <div class="header-content">
                     <h1 class="main-title">MB Protowork's</h1>
@@ -454,14 +501,12 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // Set minimum date to today
             const dateInput = document.getElementById('preferredDate');
             if (dateInput) {
                 const today = new Date().toISOString().split('T')[0];
                 dateInput.min = today;
             }
             
-            // Form submission
             document.getElementById('appointmentForm').addEventListener('submit', function(e) {
                 e.preventDefault();
                 
@@ -476,20 +521,14 @@
                     message: document.getElementById('message').value
                 };
                 
-                // Validate required fields
                 if (!formData.name || !formData.phone || !formData.service) {
                     alert('⚠️ Compila i campi obbligatori: Nome, Telefono e Tipo di Servizio');
                     return;
                 }
                 
-                // Create WhatsApp message
                 const message = createWhatsAppMessage(formData);
-                
-                // Show success and redirect to WhatsApp
                 alert('✅ Richiesta inviata! Ti stiamo reindirizzando su WhatsApp...');
                 window.open(message, '_blank');
-                
-                // Reset form
                 this.reset();
             });
         });
@@ -503,24 +542,24 @@
                 'preventivo': '💰 Richiesta Preventivo'
             };
 
-            const message = `🏍️ *RICHIESTA APPUNTAMENTO MB PROTOWORK'S*
+            const message = `🏍️ RICHIESTA APPUNTAMENTO MB PROTOWORK'S
 
-📋 *Dati Cliente:*
+📋 Dati Cliente:
 👤 Nome: ${data.name}
 📞 Telefono: ${data.phone}
 ${data.email ? `📧 Email: ${data.email}` : ''}
 
-🏍️ *Dettagli Moto:*
+🏍️ Dettagli Moto:
 ${data.bike ? `Modello: ${data.bike}` : 'Modello non specificato'}
 
-🔧 *Servizio Richiesto:*
+🔧 Servizio Richiesto:
 ${serviceNames[data.service] || data.service}
 
-📅 *Preferenze:*
+📅 Preferenze:
 ${data.date ? `Data preferita: ${formatDate(data.date)}` : 'Data flessibile'}
 ${data.time ? `Orario preferito: ${data.time}` : 'Orario flessibile'}
 
-${data.message ? `💬 *Note:*\n${data.message}` : ''}
+${data.message ? `💬 Note: ${data.message}` : ''}
 
 Grazie per aver scelto MB Protowork's! 🚀`;
 
